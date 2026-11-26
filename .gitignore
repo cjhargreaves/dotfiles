@@ -15,4 +15,5 @@ __pycache__/
 *.pyc
 
 # Neovim generated build state
-nvim/plugin/packer_compiled.lua
+shared/nvim/plugin/packer_compiled.lua
+shared/claude/skills/synced/
