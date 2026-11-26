@@ -19,7 +19,6 @@ config file inside a project.
 
 ## 4. Git
 
-Only commit or push when I ask.
 Never add a co-author trailer or credit Claude as a contributor in any commit, PR or message. Literally never.
 
 ## 5. When unsure
