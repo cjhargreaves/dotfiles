@@ -2,6 +2,7 @@
 
 - zsh
 - WezTerm
+- kitty
 - tmux
 - vim
 - nvim

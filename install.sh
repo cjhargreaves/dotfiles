@@ -18,11 +18,13 @@ SHARED=(
 MACOS=(
   "zsh:macos/zsh/.zshrc:$HOME/.zshrc"
   "wezterm:macos/wezterm:$HOME/.config/wezterm"
+  "kitty:macos/kitty:$HOME/.config/kitty"
 )
 
 LINUX=(
   "hypr:linux/hypr:$HOME/.config/hypr"
   "wezterm:linux/wezterm:$HOME/.config/wezterm"
+  "kitty:linux/kitty:$HOME/.config/kitty"
 )
 
 case "$(uname -s)" in
