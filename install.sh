@@ -18,11 +18,13 @@ SHARED=(
 MACOS=(
   "zsh:macos/zsh/.zshrc:$HOME/.zshrc"
   "wezterm:macos/wezterm:$HOME/.config/wezterm"
+  "kitty:macos/kitty:$HOME/.config/kitty"
 )
 
 LINUX=(
   "hypr:linux/hypr:$HOME/.config/hypr"
   "wezterm:linux/wezterm:$HOME/.config/wezterm"
+  "kitty:linux/kitty:$HOME/.config/kitty"
 )
 
 case "$(uname -s)" in
@@ -56,3 +58,18 @@ for entry in "${LINKS[@]}"; do
   ln -s "$src" "$dest"
   echo "linked: $dest -> $src"
 done
+
+CLAUDE_HL_REPO="https://github.com/rashedInt32/claude-hl"
+
+if [ -z "$TARGETS" ] || [[ " $TARGETS " == *" claude-hl "* ]]; then
+  if command -v claude-hl >/dev/null 2>&1; then
+    echo "claude-hl: already installed at $(command -v claude-hl)"
+  elif [ -n "$DRY" ]; then
+    echo "would install: claude-hl from $CLAUDE_HL_REPO into $HOME/.local/bin"
+  elif ! command -v cargo >/dev/null 2>&1; then
+    echo "claude-hl: cargo not found, install rust first (pacman -S rustup or brew install rust)" >&2
+  else
+    cargo install --git "$CLAUDE_HL_REPO" --root "$HOME/.local"
+    echo "installed: claude-hl -> $HOME/.local/bin/claude-hl"
+  fi
+fi

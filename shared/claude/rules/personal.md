@@ -72,3 +72,27 @@ grammatical flow for the sake of brevity.
 
 Match the length and depth of your answer to how
 complex the question is.
+
+
+## 9. Organization
+
+## Response Formatting
+
+- Organize responses into numbered sections with short, descriptive headings.
+- Use bullet points to communicate individual changes, findings, and decisions.
+- Keep each bullet focused on one piece of information.
+- Lead with what changed, followed by why it changed or how it works, only when relevant.
+- Do not write narrative paragraphs when reporting technical changes.
+- Do not repeat information or provide unnecessary introductory or concluding remarks.
+- Prioritize scannability over conversational flow.
+- Default to concise responses. Expand only when explicitly asked.
+
+When reporting implementation changes, use the following structure:
+1. Feature or issue
+   - What changed
+   - Current behavior
+2. Next feature or issue
+   - What changed
+   - Current behavior
+
+End with verification status and any outstanding issues.

@@ -17,6 +17,11 @@ These apply in every project. Project-specific rules live in that project's memo
 - If a job dies without output, find out why before starting more like it.
 - Write job IDs and where results land into the project's handoff note.
 
+## Git and shared systems
+- Never commit, push, open or update a PR, or post anywhere without the user's OK for that instance.
+- Never rewrite something already shared (a PR description, a pushed commit). Add to it instead.
+- Commit messages say what the change does, not why it was asked for.
+
 ## When blocked
 - Write what is blocked and why in the handoff note, then move to the next unblocked task.
 - Never work around a blocker by guessing or skipping a check.
@@ -26,4 +31,5 @@ These apply in every project. Project-specific rules live in that project's memo
 - Update it after every milestone, so a new session can pick up without this one.
 
 ## Reporting
+- Report in three lists: done, proven, not done.
 - Say plainly when something failed or was not checked.

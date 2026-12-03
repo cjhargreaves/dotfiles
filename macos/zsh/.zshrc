@@ -26,14 +26,20 @@ _disable_mouse() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l' }
 add-zsh-hook precmd _disable_mouse
 
 # aliases
-term-setname() { wezterm cli set-tab-title "$*"; }
+term-setname() { kitten @ set-tab-title "$*"; }
+
 alias tt=term-setname
+alias icat='kitten icat'
+alias ls='gls --color=auto --hide=Library --hide=Documents --hide=Movies --hide=Music --hide=Pictures --hide=Public --hide=Applications'
+alias claude-sync='rsync -av collin@arch-desktop:~/.claude/rules/ ~/.dotfiles/shared/claude/rules/'
+
+export CLAUDE_HL_THEME=tokyonight
+alias claude='claude-hl'
 
 # local overrides
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-
-
+# cs164 
 cs164pull() {
   local host=cs164
   case "$1" in
@@ -43,6 +49,8 @@ cs164pull() {
   rsync -av "$host:~/$1/" "$HOME/Work/School/cs164/$1/"
 }
 cs164push() { rsync -av "$HOME/Work/School/cs164/homework/$1/" "cs164:~/$1/"; }
+cs164submission() { local hw="hw${1#hw}"; rsync -av "cs164:~/$hw/submit-$hw.zip" "$HOME/Downloads/"; }
+
 
 
 # BEGIN opam configuration
@@ -52,9 +60,3 @@ cs164push() { rsync -av "$HOME/Work/School/cs164/homework/$1/" "cs164:~/$1/"; }
 # This section can be safely removed at any time if needed.
 [[ ! -r '/Users/cjh/.opam/opam-init/init.zsh' ]] || source '/Users/cjh/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
 # END opam configuration
-
-cs164submission() { local hw="hw${1#hw}"; rsync -av "cs164:~/$hw/submit-$hw.zip" "$HOME/Downloads/"; }
-
-runpod-ssh() { ssh -i ~/.ssh/id_ed25519 root@81.27.69.179 -p 21198; }
-
-alias ls='gls --color=auto --hide=Library --hide=Documents --hide=Movies --hide=Music --hide=Pictures --hide=Public --hide=Applications'
