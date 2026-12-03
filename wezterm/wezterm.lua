@@ -9,10 +9,13 @@ config.font = wezterm.font("JetBrainsMonoNL Nerd Font Mono", { weight = "DemiBol
 config.font_size = 16.0
 config.freetype_load_target = "Light"
 config.freetype_load_flags = "NO_HINTING"
-config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
+config.window_decorations = "NONE"
+config.use_fancy_tab_bar = false
+config.hide_tab_bar_if_only_one_tab = true
 config.window_frame = { font = wezterm.font("JetBrainsMonoNL Nerd Font Mono", { weight = "Regular" }), font_size = 13.0 }
 config.scrollback_lines = 10000
 config.audible_bell = "Disabled"
+config.enable_kitty_graphics = true
 
 config.skip_close_confirmation_for_processes_named = {}
 config.window_close_confirmation = "AlwaysPrompt"
