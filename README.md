@@ -7,6 +7,7 @@
 - vim
 - nvim
 - claude
+- claude-hl (built with cargo into ~/.local/bin)
 
 ## Install
 
