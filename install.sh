@@ -54,7 +54,11 @@ for entry in "${LINKS[@]}"; do
     continue
   fi
   mkdir -p "$(dirname "$dest")"
-  rm -rf "$dest"
+  if [ -L "$dest" ]; then
+    rm "$dest"
+  elif [ -e "$dest" ]; then
+    continue
+  fi
   ln -s "$src" "$dest"
   echo "linked: $dest -> $src"
 done

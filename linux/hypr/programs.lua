@@ -4,7 +4,7 @@
 
 -- Set programs that you use
 return {
-    terminal    = "wezterm",
+    terminal    = "kitty",
     fileManager = "dolphin",
     menu        = "fuzzel",
     notify      = "mako",
