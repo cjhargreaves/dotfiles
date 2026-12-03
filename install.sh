@@ -1,35 +1,34 @@
 #!/usr/bin/env bash
-# Dotfiles installer — symlinks each config into place.
-#
-# Usage:
-#   ./install.sh            # link everything
-#   ./install.sh nvim zsh   # link only specific packages
-#   ./install.sh -n         # dry run (show what would happen)
+# Links shared/ everywhere, then macos/ or linux/. Usage: ./install.sh [-n] [package ...]
 
 set -euo pipefail
 cd "$(dirname "$0")"
 ROOT="$(pwd)"
 
-# "package:source -> dest" map. source is relative to ROOT.
-LINKS=(
-  "zsh:zsh/.zshrc:$HOME/.zshrc"
-  "vim:vim/.vimrc:$HOME/.vimrc"
-  "tmux:tmux/.tmux.conf:$HOME/.tmux.conf"
-  "wezterm:wezterm:$HOME/.config/wezterm"
-  "nvim:nvim:$HOME/.config/nvim"
+SHARED=(
+  "vim:shared/vim/.vimrc:$HOME/.vimrc"
+  "tmux:shared/tmux/.tmux.conf:$HOME/.tmux.conf"
+  "nvim:shared/nvim:$HOME/.config/nvim"
+  "claude:shared/claude/CLAUDE.md:$HOME/.claude/CLAUDE.md"
+  "claude:shared/claude/rules:$HOME/.claude/rules"
+  "claude:shared/claude/settings.json:$HOME/.claude/settings.json"
+  "claude:shared/claude/skills:$HOME/.claude/skills"
 )
 
-# OS-only packages
+MACOS=(
+  "zsh:macos/zsh/.zshrc:$HOME/.zshrc"
+  "wezterm:macos/wezterm:$HOME/.config/wezterm"
+)
+
+LINUX=(
+  "hypr:linux/hypr:$HOME/.config/hypr"
+  "wezterm:linux/wezterm:$HOME/.config/wezterm"
+)
+
 case "$(uname -s)" in
-  Linux)
-    LINKS+=(
-      "hypr:hypr:$HOME/.config/hypr"
-    )
-    ;;
-  Darwin)
-    LINKS+=(
-    )
-    ;;
+  Darwin) LINKS=("${SHARED[@]}" "${MACOS[@]}") ;;
+  Linux) LINKS=("${SHARED[@]}" "${LINUX[@]}") ;;
+  *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;
 esac
 
 DRY=""
@@ -44,7 +43,6 @@ for entry in "${LINKS[@]}"; do
   src="$ROOT/${rest%%:*}"
   dest="${rest#*:}"
 
-  # if TARGETS given, skip packages not listed
   if [ -n "$TARGETS" ]; then
     case " $TARGETS " in *" $pkg "*) ;; *) continue ;; esac
   fi
@@ -58,5 +56,3 @@ for entry in "${LINKS[@]}"; do
   ln -s "$src" "$dest"
   echo "linked: $dest -> $src"
 done
-
-echo "Done. Restart your terminal (or run: tmux source ~/.tmux.conf)."

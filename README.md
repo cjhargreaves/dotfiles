@@ -10,7 +10,7 @@
 ## Install
 
 ```bash
-git clone git@github.com:cjhargreaves/dotfiles-public.git ~/Side/dotfiles
-cd ~/Side/dotfiles
+git clone git@github.com:cjhargreaves/dotfiles-public.git ~/.dotfiles
+cd ~/.dotfiles
 ./install.sh
 ```
