@@ -47,3 +47,6 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({ match = { class = "firefox" }, opacity = "1 override 1 override" })
+hl.window_rule({ match = { class = "org.wezfurlong.wezterm" }, opacity = "0.95 override 0.7 override" })

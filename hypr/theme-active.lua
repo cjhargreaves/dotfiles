@@ -1,0 +1,1 @@
+/home/collin/.config/hypr/themes/github-light/generated/hyprland-colors.lua

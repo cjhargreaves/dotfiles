@@ -11,5 +11,5 @@ return {
     browser     = "firefox",
     wallpaper   = "hyprpaper",
     clipboard   = "wl-clipboard",
-    waybar 	= "waybar",
+    waybar 	    = "waybar",
 }

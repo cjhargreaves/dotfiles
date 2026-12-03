@@ -40,6 +40,10 @@ end
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 
+local barPanel = "qs -p " .. os.getenv("HOME") .. "/.local/share/hyprsimple/default/quickshell ipc call bar toggle "
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(barPanel .. "themes"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(barPanel .. "wallpapers"))
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))

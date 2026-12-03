@@ -1,0 +1,14 @@
+{
+  "background": "#0f111a",
+  "surface": "#1e212a",
+  "foreground": "#8f93a2",
+  "accent": "#82aaff",
+  "accent_dim": "#82aaff",
+  "secondary": "#c792ea",
+  "success": "#c3e88d",
+  "warning": "#ffcb6b",
+  "danger": "#ff5370",
+  "info": "#89ddff",
+  "muted": "#546e7a",
+  "border": "#ffffff"
+}
