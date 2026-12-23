@@ -6,6 +6,7 @@ source $ZSH/oh-my-zsh.sh
 
 # paths
 export PATH="/opt/homebrew/bin:$PATH"
+export PATH="/opt/homebrew/opt/python/libexec/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/go/bin:$PATH"
 export PATH=/Users/cjh/.opencode/bin:$PATH

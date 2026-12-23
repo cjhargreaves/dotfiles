@@ -8,16 +8,24 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "fable",
   "skillOverrides": {
     "ui-ux-pro-max": "off"
   },
-  "enabledPlugins": {},
+  "enabledPlugins": {
+    "tex-display@claude-code-latex": true
+  },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
       "source": {
         "source": "github",
         "repo": "anthropics/claude-code"
+      }
+    },
+    "claude-code-latex": {
+      "source": {
+        "source": "github",
+        "repo": "samox73/claude-code-latex"
       }
     }
   },
@@ -28,5 +36,14 @@
   "theme": "dark",
   "editorMode": "normal",
   "autoCompactEnabled": false,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Repository visibility**: not queryable (no git remotes configured for this repo) — treat as private unless shown otherwise",
+      "### User-specific",
+      "**Primary use of Claude Code**: personal/hobby use (per posture)",
+      "**Trusted repo**: /Users/cjh/Work/mlfromscratch (no remotes configured; local-only checkout)"
+    ]
+  }
 }

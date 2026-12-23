@@ -8,7 +8,7 @@ These apply in every project. Project-specific rules live in that project's memo
 - If you don't know how something works, say so and find out before building on it.
 
 ## Proving it works
-- Run the tests that cover the change, then the full suite. Report the exit code, not just the last lines of output.
+- Run the tests that cover the change, then the full suite. Check the exit code, not just the last lines of output.
 - Unit tests prove the logic. When the change talks to real hardware, a real service or a real API, also run it against the real thing and report what ran and what it showed.
 - A passing check only counts if it tests the thing claimed. Make checks compare exact values, not just "non-zero".
 
@@ -31,5 +31,6 @@ These apply in every project. Project-specific rules live in that project's memo
 - Update it after every milestone, so a new session can pick up without this one.
 
 ## Reporting
-- Report in three lists: done, proven, not done.
+- Report in a few short plain bullets, following Response Formatting in personal.md.
+- Say what changed, whether it works, and what is left. Keep exit codes and check commands out of the report.
 - Say plainly when something failed or was not checked.

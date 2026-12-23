@@ -38,6 +38,13 @@ return {
 
     vim.lsp.config("pyright", {
       capabilities = capabilities,
+      settings = {
+        python = {
+          analysis = {
+            typeCheckingMode = "off",
+          },
+        },
+      },
     })
 
     vim.lsp.config("lua_ls", {

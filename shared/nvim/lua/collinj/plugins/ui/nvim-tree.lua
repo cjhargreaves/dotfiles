@@ -18,6 +18,9 @@ return {
           },
         },
       },
+      filters = {
+        custom = { "^__pycache__$" },
+      },
       actions = {
         open_file = {
           window_picker = {
