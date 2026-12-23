@@ -7,6 +7,12 @@ wait for me before moving on to the next one.
 Don't preview or list the upcoming tasks unless I
 ask.
 
+When I ask you to collect or write up things I've
+done, include only the ones with real substance.
+A tiny script, a one-page site or a few commits of
+practice code is nothing. Leave it out. When in
+doubt, leave it out and tell me what you skipped.
+
 ## 2. Paid APIs
 
 Ask me for a call cap before running anything that
