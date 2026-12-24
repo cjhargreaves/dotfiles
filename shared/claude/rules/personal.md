@@ -46,6 +46,9 @@ reply instead.
 ## 7. Writing style
 
 Put commands in code blocks, each on its own line.
+Keep every command line under 60 characters, because
+longer lines get cut off in my terminal. Split a long
+command into several short ones.
 Give context only where it's needed. If an answer
 runs past a screen, cut it down rather than
 reorganizing it.
