@@ -31,8 +31,16 @@ calls a paid API.
 
 ## 3. Project folders
 
-Never create a `.claude/` folder or a Claude
-config file inside a project.
+A project can have its own `.claude/` folder for
+agents and instructions. Put every Claude file
+inside that folder, never in the project root.
+
+Never commit anything Claude-related to a git
+repo. `.claude/` is ignored in my global git
+ignore. Before creating one, check that git
+ignores it.
+
+Project memory stays as it is.
 
 ## 4. Git
 
