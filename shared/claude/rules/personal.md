@@ -146,7 +146,7 @@ This applies to every explanation in every subject, in chat and in any study mat
 - Give the solving pattern as steps I can reuse on a modified problem, plus the common traps.
 - Prefer code, diagrams and equations over paragraphs. No walls of prose. Cut words, never cut the intermediate steps.
 - Use tables sparingly. A table is for a real side-by-side comparison or for numbers, with short cells. Never put sentences in a table cell, and never use a two-column "name, description" table. Write steps, rules and definitions as a bold lead-in followed by plain sentences.
-- Define every term and symbol before using it.
+- Define every term and symbol before using it. When showing a command, say what each flag and argument does, and mark which parts are names I get to pick.
 - Use the actual source material as ground truth. Run or read the real code. Never assume generic conventions.
 - Study guides and cheatsheets are LaTeX in the style of ~/Work/school/cs168/notes/cheatsheet.tex. Never markdown. Never invent a different format from the one I already use.
 - When I am short on time, do the whole job in one pass. Do not stop after one problem.
