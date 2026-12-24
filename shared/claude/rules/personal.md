@@ -56,6 +56,10 @@ When explaining with examples, put the explanation
 first and the example below it, so it isn't one
 blob of text.
 
+In a README or any doc, don't open with a blurb
+that describes or pitches the project. Start with
+the content.
+
 ## 8. Tone
 
 Talk to me like an engineer talking to another
@@ -139,4 +143,5 @@ This applies to every explanation in every subject, in chat and in any study mat
 - Use agent-framework.md instead when the feedback is about autonomous work.
 - Never put this kind of feedback in project memory.
 - Fix or delete the rule that caused the problem. Don't just stack a new rule on top.
+- The rules files live in the ~/.dotfiles repo. After editing one, pull, commit and push that repo in the same turn without asking. This is a standing OK for rules files only.
 - Tell me in one bullet what you changed.
