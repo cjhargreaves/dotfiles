@@ -3,7 +3,6 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Pipewire
-import qs.plugins
 import qs.theme
 import qs.components
 import qs.panels
@@ -14,9 +13,8 @@ import qs.notifications
 PanelWindow {
     id: bar
 
-    required property var pluginRegistry
     required property var modelData
-    // Open panel: "", "notifications", "clipboard", "themes", "wallpapers", "keybinds", "calendar", "system", "mic", "volume", "network", "bluetooth" or "power".
+    // Open panel: "", "notifications", "themes", "wallpapers", "keybinds", "calendar", "system", "mic", "volume", "network", "bluetooth" or "power".
     property string openPanel: ""
     // The bar with a panel open, on any monitor, or null. Opening one here closes it there.
     required property var panelOwner
@@ -52,26 +50,6 @@ PanelWindow {
         anchors.centerIn: parent
         active: bar.openPanel === "calendar"
         onClicked: bar.toggle("calendar")
-    }
-
-    // Slots sit beside the built-in groups, keeping their anchors intact.
-    PluginSlot {
-        registry: bar.pluginRegistry
-        bar: bar
-        placement: "left"
-        anchors { left: leftGroup.right; leftMargin: Theme.sm; verticalCenter: parent.verticalCenter }
-    }
-    PluginSlot {
-        registry: bar.pluginRegistry
-        bar: bar
-        placement: "center"
-        anchors { left: clock.right; leftMargin: Theme.sm; verticalCenter: parent.verticalCenter }
-    }
-    PluginSlot {
-        registry: bar.pluginRegistry
-        bar: bar
-        placement: "right"
-        anchors { right: rightGroup.left; rightMargin: Theme.sm; verticalCenter: parent.verticalCenter }
     }
 
     // Status items, grouped: audio, connectivity, power.
@@ -153,17 +131,10 @@ PanelWindow {
         bar: bar
     }
 
-    // Anchored to the clock, which is what puts it at the top centre.
-    ClipboardPanel {
-        bar: bar
-        name: "clipboard"
-        anchorItem: clock
-    }
-
     OtherScreenCatcher { bar: bar }
 
     // The theme and wallpaper pickers list their choices and apply the picked one
-    // through hyprsimple's own scripts.
+    // through the scripts in ~/.local/bin. Anchored to the clock, which puts them at the top centre.
     ImagePickerPanel {
         bar: bar
         name: "themes"
@@ -193,7 +164,7 @@ PanelWindow {
         switchCommand: [Quickshell.env("HOME") + "/.local/bin/live-wallpaper-toggle.sh"]
     }
 
-    // The list comes from hyprsimple's own script, which reads it from Hyprland.
+    // The list comes from show-keybindings.sh, which reads it from Hyprland.
     KeybindsPanel {
         bar: bar
         name: "keybinds"

@@ -6,8 +6,7 @@ import qs.theme
 import qs.components
 
 // A drawer the full height of the screen below the bar, sliding in from the left or
-// the right edge. The launcher and the notification history are built on it, and
-// plugins get it from the Hyprsimple module.
+// the right edge. The notification history is built on it.
 PanelWindow {
     id: panel
 

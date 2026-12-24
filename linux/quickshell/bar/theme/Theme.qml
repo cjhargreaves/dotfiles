@@ -71,7 +71,6 @@ Singleton {
     readonly property real tintSelected: 0.18
     readonly property real tintPressed: 0.22
     readonly property real tintBorder: 0.25
-    readonly property real tintOutline: 0.4
     readonly property real dimmed: 0.5
 
     // One scale for spacing and padding.
@@ -116,11 +115,8 @@ Singleton {
     readonly property int toggleHeight: 22
     readonly property int panelWidth: 340
     readonly property int panelWidthNarrow: 220
-    // The app launcher sidebar: its width, the height of one app row and its icon,
-    // and how far Page Up and Page Down move.
+    // The notification sidebar: its width, and how far Page Up and Page Down move.
     readonly property int sidebarWidth: 380
-    readonly property int appRowHeight: 48
-    readonly property int appIconSize: 28
     readonly property int pageStep: 6
     // The theme and wallpaper pickers: the panel's width, the size of one picture,
     // the size of a color swatch, and how far Page Up and Page Down move.
@@ -129,23 +125,11 @@ Singleton {
     readonly property int pickerCardHeight: 158
     readonly property int swatchSize: 10
     readonly property int pickerPageStep: 3
-    // The record panel: its width, the width of a row's label,
-    // and how long after the panel has gone the capture starts.
-    readonly property int captureWidth: 460
-    readonly property int captureLabelWidth: 56
-    readonly property int captureDelay: 120
     // The keybindings panel: its width, the width of the keys column, and how
     // tall its list may get.
     readonly property int keybindsWidth: 720
     readonly property int keybindsKeyWidth: 230
     readonly property int keybindsMaxHeight: 480
-    // The clipboard panel: its width, how tall its list may get, and the height a
-    // copied picture is shown at.
-    readonly property int clipboardWidth: 520
-    readonly property int clipboardMaxHeight: 420
-    readonly property int clipboardImageHeight: 56
-    readonly property int panelWidthWide: 440
-    readonly property int dropdownMaxHeight: 200
     readonly property int listMaxHeight: 320
 
     // Volume change per scroll notch, as a fraction.
@@ -162,14 +146,11 @@ Singleton {
     readonly property var springCurve: [0.38, 1.21, 0.22, 1, 1, 1]
     // Corner radius of a panel, and of the flares that join it to the bar.
     readonly property int panelRadius: 20
-    // How often a lit recording indicator checks that a recorder is still running.
-    readonly property int recordingPollMs: 3000
     // How long a panel holds exclusive keyboard focus before relaxing it.
     readonly property int focusPrime: 75
 
     // Notifications
     readonly property int notifyWidth: 360
-    readonly property int notifyMargin: 10
     readonly property int notifyIconSize: 36
     readonly property int notifyBodyLines: 5
     // How many are on screen at once. The oldest leaves when one more arrives.
@@ -198,8 +179,6 @@ Singleton {
         trash: "delete",
         add: "add",
         loading: "progress_activity",
-        battery: ["battery_0_bar", "battery_1_bar", "battery_2_bar", "battery_3_bar", "battery_4_bar", "battery_5_bar", "battery_6_bar", "battery_full"],
-        batteryCharging: "battery_charging_full",
         volume: ["volume_mute", "volume_down", "volume_up"],
         volumeMuted: "volume_off",
         mic: ["mic"],
@@ -207,15 +186,11 @@ Singleton {
         calendar: "calendar_month",
         bell: "notifications",
         bellOff: "notifications_off",
-        refresh: "refresh",
         search: "search",
         noResults: "manage_search",
-        awake: "coffee",
-        recording: "radio_button_checked",
         cpu: "memory",
         ram: "memory_alt",
         gpu: "developer_board",
-        settings: "settings",
         expand: "expand_more",
         collapse: "expand_less",
         power: "power_settings_new",
