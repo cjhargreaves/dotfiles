@@ -166,5 +166,6 @@ This applies to every explanation in every subject, in chat and in any study mat
 - Use agent-framework.md instead when the feedback is about autonomous work.
 - Never put this kind of feedback in project memory.
 - Fix or delete the rule that caused the problem. Don't just stack a new rule on top.
+- Everything I set up for Claude, and any global config made for me, lives in ~/.dotfiles with a link in install.sh, so my Mac gets the same thing.
 - The rules files live in the ~/.dotfiles repo. After editing one, pull, commit and push that repo in the same turn without asking. This is a standing OK for rules files only.
 - Tell me in one bullet what you changed.
