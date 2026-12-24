@@ -23,6 +23,8 @@ MACOS=(
 LINUX=(
   "hypr:linux/hypr:$HOME/.config/hypr"
   "kitty:linux/kitty:$HOME/.config/kitty"
+  "fuzzel:linux/fuzzel:$HOME/.config/fuzzel"
+  "dictation:linux/quickshell/dictation:$HOME/.config/quickshell/dictation"
 )
 
 case "$(uname -s)" in
