@@ -1,11 +1,9 @@
 return {
-  "navarasu/onedark.nvim",
+  "catppuccin/nvim",
+  name = "catppuccin",
   priority = 1000,
   config = function()
-    local onedark = require("onedark")
-    onedark.setup({
-      style = "dark",
-    })
-    onedark.load()
+    require("catppuccin").setup({ flavour = "mocha" })
+    vim.cmd.colorscheme("catppuccin")
   end,
 }

@@ -5,19 +5,8 @@ return {
     require("mason").setup()
 
     require("mason-lspconfig").setup({
-      ensure_installed = {
-        "lua_ls",
-        "clangd",
-        "jdtls",
-        "ts_ls",
-        "rust_analyzer",
-        "pyright",
-        "bashls",
-        "jsonls",
-        "yamlls",
-        "sqlls",
-      },
-      automatic_installation = true,
+      ensure_installed = { "clangd", "pyright", "lua_ls", "bashls", "rust_analyzer" },
+      automatic_enable = false,
     })
   end,
 }

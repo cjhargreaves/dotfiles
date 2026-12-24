@@ -1,43 +1,44 @@
-# My Neovim Configuration
+# Neovim
 
-A clean, fast Neovim setup focused on development with LSP support, fuzzy finding, and a modern editing experience.
+## Plugins
 
-## Color Scheme
-
-[OneDark](https://github.com/navarasu/onedark.nvim) (dark style)
-
-## Features
-
-- **LSP** — Language server support via Mason + nvim-lspconfig for C/C++, Java, Python, Lua, TypeScript, Rust, Go, SQL, YAML, JSON, and Bash
-- **Autocompletion** — nvim-cmp with buffer, path, LSP, and snippet sources
-- **Fuzzy Finder** — Telescope with fzf-native for fast file/grep searching
-- **File Explorer** — nvim-tree with devicons
-- **Treesitter** — Syntax highlighting via `vim.treesitter.start()` with auto-close tags
-- **Lspsaga** — Enhanced LSP UI for code actions, definitions, diagnostics, and rename
-- **Statusline** — lualine
-- **Terminal** — Toggleterm for integrated terminal
-- **Editing** — Comment.nvim, vim-surround, auto-pairs
+- **Plugin manager** — lazy.nvim
+- **LSP** — nvim-lspconfig, with Mason installing servers for C/C++, Python, Lua, Bash, and Rust
+- **Completion** — blink.cmp with LSP, snippet, buffer, and path sources
+- **Snippets** — LuaSnip math autosnippets in `.tex` files
+- **Treesitter** — nvim-treesitter parsers for Python, C++, Lua, Rust, Bash, JSON, and YAML
+- **Fuzzy finder** — Telescope with fzf-native
+- **File explorer** — nvim-tree
+- **Statusline** — lualine with flat sections
+- **File label** — incline, a floating file name at the top right of each window
+- **Color preview** — nvim-highlight-colors paints hex, RGB, HSL, ANSI, and CSS variable colors
+- **Theme** — Catppuccin Mocha
+- **Icons** — nvim-web-devicons
+- **Editing** — auto-pairs
 - **Navigation** — vim-tmux-navigator, vim-maximizer
 
 ## Requirements
 
 - Neovim >= 0.12
-- A [Nerd Font](https://www.nerdfonts.com/) for devicons
-- `tree-sitter` CLI (`cargo install tree-sitter-cli`)
-- `gopls` installed manually (`go install golang.org/x/tools/gopls@latest`)
+- A [Nerd Font](https://www.nerdfonts.com/)
+- The `tree-sitter` CLI, `tar`, `curl`, and a C compiler for building parsers
 
 ## Installation
 
 ```bash
-cd ~/.config
-git clone git@github.com:cjhargreaves/nvim.git
-nvim
+git clone git@github.com:cjhargreaves/dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
+./install.sh nvim
 ```
 
-Then run `:PackerSync` inside Neovim to install all plugins.
+lazy.nvim installs all plugins on first launch, and the treesitter parsers install once the `tree-sitter` CLI is on the path.
 
-## Notes
+## Keys
 
-- **gopls** is not managed by Mason — install it manually and ensure `~/go/bin` is in your PATH.
-- **Treesitter** highlighting is started explicitly via autocommands since the newer nvim-treesitter plugin no longer uses the `configs` module.
-- To install new treesitter parsers: `:TSInstall <language>`
+Leader is Space.
+
+- `<leader>e` toggles the file tree
+- `<leader>ff` finds files, `<leader>fs` greps
+- `<leader>d` shows the diagnostic under the cursor, `<leader>D` the whole line
+- `gd` goes to definition
+- `<leader>sm` maximizes the current split

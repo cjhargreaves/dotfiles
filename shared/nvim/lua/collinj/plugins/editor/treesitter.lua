@@ -15,6 +15,10 @@ return {
       ts_config.setup({})
     end
 
+    if vim.fn.executable("tree-sitter") == 1 then
+      require("nvim-treesitter").install({ "python", "cpp", "lua", "rust", "bash", "json", "yaml" })
+    end
+
     vim.api.nvim_create_autocmd("FileType", {
       callback = function(args)
         start_treesitter(args.buf)
