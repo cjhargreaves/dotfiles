@@ -14,6 +14,7 @@ SHARED=(
   "claude:shared/claude/rules:$HOME/.claude/rules"
   "claude:shared/claude/settings.json:$HOME/.claude/settings.json"
   "claude:shared/claude/skills:$HOME/.claude/skills"
+  "git:shared/git/ignore:$HOME/.config/git/ignore"
 )
 
 MACOS=(

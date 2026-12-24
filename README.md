@@ -5,6 +5,7 @@
 - tmux
 - vim
 - nvim
+- git
 - claude
 - claude-hl (built with cargo into ~/.local/bin)
 
