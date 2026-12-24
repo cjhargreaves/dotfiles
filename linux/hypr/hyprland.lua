@@ -33,8 +33,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(programs.terminal)
     hl.exec_cmd(programs.browser)
     hl.exec_cmd(programs.wallpaper)
-    local bar = os.getenv("HOME") .. "/.local/share/hyprsimple/default/quickshell"
+    local bar = os.getenv("HOME") .. "/.config/quickshell/bar"
     hl.exec_cmd("env QML_IMPORT_PATH=" .. bar .. " qs -p " .. bar)
+    hl.exec_cmd("qs -p " .. os.getenv("HOME") .. "/.config/quickshell/dictation")
 end)
 
 ---------------------------------------

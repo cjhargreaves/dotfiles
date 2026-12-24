@@ -39,7 +39,7 @@ end
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"), { description = "Toggle scratchpad" })
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Move window to scratchpad" })
 
-local barPanel = "qs -p " .. os.getenv("HOME") .. "/.local/share/hyprsimple/default/quickshell ipc call bar toggle "
+local barPanel = "qs -p " .. os.getenv("HOME") .. "/.config/quickshell/bar ipc call bar toggle "
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(barPanel .. "themes"), { description = "Theme picker" })
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(barPanel .. "wallpapers"), { description = "Wallpaper picker" })
 hl.bind("SUPER + slash", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/show-keybindings.sh"), { description = "Show keybindings" })

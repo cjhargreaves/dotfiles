@@ -25,6 +25,19 @@ LINUX=(
   "kitty:linux/kitty:$HOME/.config/kitty"
   "fuzzel:linux/fuzzel:$HOME/.config/fuzzel"
   "dictation:linux/quickshell/dictation:$HOME/.config/quickshell/dictation"
+  "bar:linux/quickshell/bar:$HOME/.config/quickshell/bar"
+  "bin:linux/bin/hypr-helpers.sh:$HOME/.local/bin/hypr-helpers.sh"
+  "bin:linux/bin/hypr-logout.sh:$HOME/.local/bin/hypr-logout.sh"
+  "bin:linux/bin/hyprsimple-require.sh:$HOME/.local/bin/hyprsimple-require.sh"
+  "bin:linux/bin/hyprsimple-theme-deliver.sh:$HOME/.local/bin/hyprsimple-theme-deliver.sh"
+  "bin:linux/bin/hyprsimple-theme-picker.sh:$HOME/.local/bin/hyprsimple-theme-picker.sh"
+  "bin:linux/bin/hyprsimple-thumbnails.sh:$HOME/.local/bin/hyprsimple-thumbnails.sh"
+  "bin:linux/bin/hyprsimple-wallpaper-picker.sh:$HOME/.local/bin/hyprsimple-wallpaper-picker.sh"
+  "bin:linux/bin/live-wallpaper-toggle.sh:$HOME/.local/bin/live-wallpaper-toggle.sh"
+  "bin:linux/bin/show-keybindings.sh:$HOME/.local/bin/show-keybindings.sh"
+  "bin:linux/bin/theme-apply-templates.sh:$HOME/.local/bin/theme-apply-templates.sh"
+  "bin:linux/bin/theme-switcher.sh:$HOME/.local/bin/theme-switcher.sh"
+  "bin:linux/bin/wallpaper-switcher.sh:$HOME/.local/bin/wallpaper-switcher.sh"
 )
 
 case "$(uname -s)" in

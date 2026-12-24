@@ -1,0 +1,254 @@
+import QtQuick
+import Quickshell
+import Quickshell.Hyprland
+import Quickshell.Io
+import Quickshell.Services.Pipewire
+import qs.plugins
+import qs.theme
+import qs.components
+import qs.panels
+import qs.system
+import qs.notifications
+
+// Bar flush to the top edge, a plain rectangle with capsule groups on it.
+PanelWindow {
+    id: bar
+
+    required property var pluginRegistry
+    required property var modelData
+    // Open panel: "", "notifications", "clipboard", "themes", "wallpapers", "keybinds", "calendar", "system", "mic", "volume", "network", "bluetooth" or "power".
+    property string openPanel: ""
+    // The bar with a panel open, on any monitor, or null. Opening one here closes it there.
+    required property var panelOwner
+    signal opened(var opener)
+    onOpenPanelChanged: if (openPanel !== "") opened(bar)
+
+    function toggle(name) {
+        openPanel = openPanel === name ? "" : name
+    }
+
+    screen: modelData
+    anchors { top: true; left: true; right: true }
+    exclusionMode: ExclusionMode.Auto
+    implicitHeight: Theme.barHeight
+    color: Theme.bg
+    Behavior on color { CAnim {} }
+
+    // One for every bar, made in shell.qml.
+    required property Stats stats
+
+    Row {
+        id: leftGroup
+        anchors { left: parent.left; leftMargin: Theme.barInset; verticalCenter: parent.verticalCenter }
+        spacing: Theme.sm
+
+        Workspaces {
+            monitor: Hyprland.monitorFor(bar.screen)
+        }
+    }
+
+    Clock {
+        id: clock
+        anchors.centerIn: parent
+        active: bar.openPanel === "calendar"
+        onClicked: bar.toggle("calendar")
+    }
+
+    // Slots sit beside the built-in groups, keeping their anchors intact.
+    PluginSlot {
+        registry: bar.pluginRegistry
+        bar: bar
+        placement: "left"
+        anchors { left: leftGroup.right; leftMargin: Theme.sm; verticalCenter: parent.verticalCenter }
+    }
+    PluginSlot {
+        registry: bar.pluginRegistry
+        bar: bar
+        placement: "center"
+        anchors { left: clock.right; leftMargin: Theme.sm; verticalCenter: parent.verticalCenter }
+    }
+    PluginSlot {
+        registry: bar.pluginRegistry
+        bar: bar
+        placement: "right"
+        anchors { right: rightGroup.left; rightMargin: Theme.sm; verticalCenter: parent.verticalCenter }
+    }
+
+    // Status items, grouped: audio, connectivity, power.
+    Row {
+        id: rightGroup
+        anchors { right: parent.right; rightMargin: Theme.barInset; verticalCenter: parent.verticalCenter }
+        spacing: Theme.sm
+
+        Capsule {
+            StatusButton {
+                id: systemButton
+                icon: Theme.icon.ram
+                label: `${Math.round(stats.memory * 100)}%`
+                tooltip: `CPU ${Math.round(stats.cpu * 100)}%, memory ${stats.memoryUsedGiB.toFixed(1)} of ${stats.memoryTotalGiB.toFixed(1)} GiB`
+                active: bar.openPanel === "system"
+                onClicked: bar.toggle("system")
+            }
+        }
+
+        Capsule {
+            AudioButton {
+                id: micButton
+                node: Pipewire.defaultAudioSource
+                levels: Theme.icon.mic
+                mutedIcon: Theme.icon.micMuted
+                name: "Microphone"
+                active: bar.openPanel === "mic"
+                onClicked: bar.toggle("mic")
+            }
+
+            AudioButton {
+                id: volumeButton
+                node: Pipewire.defaultAudioSink
+                levels: Theme.icon.volume
+                mutedIcon: Theme.icon.volumeMuted
+                name: "Volume"
+                active: bar.openPanel === "volume"
+                onClicked: bar.toggle("volume")
+            }
+        }
+
+        Capsule {
+            NetworkButton {
+                id: networkButton
+                active: bar.openPanel === "network"
+                onClicked: bar.toggle("network")
+            }
+
+            BluetoothButton {
+                id: bluetoothButton
+                active: bar.openPanel === "bluetooth"
+                onClicked: bar.toggle("bluetooth")
+            }
+        }
+
+        Capsule {
+            // Lit while there are notifications not yet looked at.
+            StatusButton {
+                icon: Notifications.silent ? Theme.icon.bellOff : Theme.icon.bell
+                label: Notifications.unread > 0 ? String(Notifications.unread) : ""
+                tooltip: Notifications.silent ? "Notifications, do not disturb is on" : "Notifications"
+                active: bar.openPanel === "notifications"
+                highlighted: Notifications.unread > 0
+                dim: Notifications.silent
+                onClicked: bar.toggle("notifications")
+            }
+
+            StatusButton {
+                id: powerButton
+                icon: Theme.icon.power
+                tooltip: "Power menu"
+                active: bar.openPanel === "power"
+                onClicked: bar.toggle("power")
+            }
+        }
+    }
+
+    NotificationSidebar {
+        bar: bar
+    }
+
+    // Anchored to the clock, which is what puts it at the top centre.
+    ClipboardPanel {
+        bar: bar
+        name: "clipboard"
+        anchorItem: clock
+    }
+
+    OtherScreenCatcher { bar: bar }
+
+    // The theme and wallpaper pickers list their choices and apply the picked one
+    // through hyprsimple's own scripts.
+    ImagePickerPanel {
+        bar: bar
+        name: "themes"
+        anchorItem: clock
+        title: "Theme"
+        listCommand: ["sh", "-c", '"$HOME/.local/bin/hyprsimple-theme-picker.sh" | "$HOME/.local/bin/hyprsimple-thumbnails.sh"']
+        currentCommand: ["sh", "-c", 'basename "$(dirname "$(dirname "$(readlink "$HOME/.config/hypr/theme-active.lua")")")"']
+        applyCommand: [Quickshell.env("HOME") + "/.local/bin/theme-switcher.sh"]
+    }
+
+    ImagePickerPanel {
+        bar: bar
+        name: "wallpapers"
+        anchorItem: clock
+        title: "Wallpaper"
+        listCommand: ["sh", "-c", '"$HOME/.local/bin/hyprsimple-wallpaper-picker.sh" | "$HOME/.local/bin/hyprsimple-thumbnails.sh"']
+        currentCommand: ["cat", Quickshell.env("HOME") + "/.cache/current_wallpaper_path"]
+        applyCommand: [Quickshell.env("HOME") + "/.local/bin/wallpaper-switcher.sh", "apply"]
+        // The last tile asks for image files and copies them into the theme.
+        addCommand: [Quickshell.env("HOME") + "/.local/bin/wallpaper-switcher.sh", "add"]
+        addLabel: "Add wallpapers"
+        // Asked about first, in the panel, and never the theme's last one.
+        deleteCommand: [Quickshell.env("HOME") + "/.local/bin/wallpaper-switcher.sh", "delete"]
+        // Live wallpaper, which the flag file records.
+        switchLabel: "Cycle through these every 30 seconds"
+        switchStateCommand: ["test", "-f", Quickshell.env("HOME") + "/.cache/live_wallpaper_enabled"]
+        switchCommand: [Quickshell.env("HOME") + "/.local/bin/live-wallpaper-toggle.sh"]
+    }
+
+    // The list comes from hyprsimple's own script, which reads it from Hyprland.
+    KeybindsPanel {
+        bar: bar
+        name: "keybinds"
+        anchorItem: clock
+        listCommand: [Quickshell.env("HOME") + "/.local/bin/show-keybindings.sh", "--list"]
+    }
+
+    CalendarPanel {
+        bar: bar
+        name: "calendar"
+        anchorItem: clock
+    }
+
+    SystemPanel {
+        bar: bar
+        name: "system"
+        anchorItem: systemButton
+        stats: bar.stats
+    }
+
+    AudioPanel {
+        bar: bar
+        name: "mic"
+        anchorItem: micButton
+        output: false
+        title: "Microphone"
+        levels: Theme.icon.mic
+        mutedIcon: Theme.icon.micMuted
+    }
+
+    AudioPanel {
+        bar: bar
+        name: "volume"
+        anchorItem: volumeButton
+        output: true
+        title: "Volume"
+        levels: Theme.icon.volume
+        mutedIcon: Theme.icon.volumeMuted
+    }
+
+    NetworkPanel {
+        bar: bar
+        name: "network"
+        anchorItem: networkButton
+    }
+
+    BluetoothPanel {
+        bar: bar
+        name: "bluetooth"
+        anchorItem: bluetoothButton
+    }
+
+    PowerPanel {
+        bar: bar
+        name: "power"
+        anchorItem: powerButton
+    }
+}
