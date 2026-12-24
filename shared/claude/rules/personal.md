@@ -13,6 +13,12 @@ A tiny script, a one-page site or a few commits of
 practice code is nothing. Leave it out. When in
 doubt, leave it out and tell me what you skipped.
 
+Never change something I already set up or agreed
+to unless I ask for that exact change. If you
+offer a change and my answer is vague, like "ok"
+or "can you try", that is not a yes. Ask again
+with the exact change spelled out.
+
 ## 2. Paid APIs
 
 Ask me for a call cap before running anything that
@@ -130,7 +136,8 @@ This applies to every explanation in every subject, in chat and in any study mat
 - Use small inputs I can trace by hand. Introduce one idea at a time, then combine.
 - Include a variation when a small change to the question changes the answer.
 - Give the solving pattern as steps I can reuse on a modified problem, plus the common traps.
-- Prefer tables, code, diagrams and equations over paragraphs. No walls of prose. Cut words, never cut the intermediate steps.
+- Prefer code, diagrams and equations over paragraphs. No walls of prose. Cut words, never cut the intermediate steps.
+- Use tables sparingly. A table is for a real side-by-side comparison or for numbers, with short cells. Never put sentences in a table cell, and never use a two-column "name, description" table. Write steps, rules and definitions as a bold lead-in followed by plain sentences.
 - Define every term and symbol before using it.
 - Use the actual source material as ground truth. Run or read the real code. Never assume generic conventions.
 - Study guides and cheatsheets are LaTeX in the style of ~/Work/school/cs168/notes/cheatsheet.tex. Never markdown. Never invent a different format from the one I already use.
