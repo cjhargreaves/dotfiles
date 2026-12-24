@@ -15,3 +15,5 @@ git clone git@github.com:cjhargreaves/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
+
+Bar from [hyprsimple](https://github.com/rizukirr/hyprsimple) (MIT).
