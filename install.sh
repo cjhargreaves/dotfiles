@@ -9,6 +9,7 @@ SHARED=(
   "vim:shared/vim/.vimrc:$HOME/.vimrc"
   "tmux:shared/tmux/.tmux.conf:$HOME/.tmux.conf"
   "nvim:shared/nvim:$HOME/.config/nvim"
+  "kitty:shared/kitty:$HOME/.config/kitty"
   "claude:shared/claude/CLAUDE.md:$HOME/.claude/CLAUDE.md"
   "claude:shared/claude/rules:$HOME/.claude/rules"
   "claude:shared/claude/settings.json:$HOME/.claude/settings.json"
@@ -17,12 +18,10 @@ SHARED=(
 
 MACOS=(
   "zsh:macos/zsh/.zshrc:$HOME/.zshrc"
-  "kitty:macos/kitty:$HOME/.config/kitty"
 )
 
 LINUX=(
   "hypr:linux/hypr:$HOME/.config/hypr"
-  "kitty:linux/kitty:$HOME/.config/kitty"
   "fuzzel:linux/fuzzel:$HOME/.config/fuzzel"
   "dictation:linux/quickshell/dictation:$HOME/.config/quickshell/dictation"
   "bar:linux/quickshell/bar:$HOME/.config/quickshell/bar"
