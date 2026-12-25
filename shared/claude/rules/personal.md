@@ -82,6 +82,11 @@ In a README or any doc, don't open with a blurb
 that describes or pitches the project. Start with
 the content.
 
+In any interface you build for me, never put helper
+text, hints, subtitles, taglines or explanations
+under headings, sections or forms. Labels and data
+only. No role badges next to names.
+
 ## 8. Tone
 
 Talk to me like an engineer talking to another
@@ -167,5 +172,5 @@ This applies to every explanation in every subject, in chat and in any study mat
 - Never put this kind of feedback in project memory.
 - Fix or delete the rule that caused the problem. Don't just stack a new rule on top.
 - Everything I set up for Claude, and any global config made for me, lives in ~/.dotfiles with a link in install.sh, so my Mac gets the same thing.
-- The rules files live in the ~/.dotfiles repo. After editing one, pull, commit and push that repo in the same turn without asking. This is a standing OK for rules files only.
+- The rules files live in the ~/.dotfiles repo. Don't commit or push that repo after a rules edit unless I ask.
 - Tell me in one bullet what you changed.
